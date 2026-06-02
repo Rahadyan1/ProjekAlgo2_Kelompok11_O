@@ -14,6 +14,7 @@ struct Pengeluaran {
     char tanggal[15];
     char kategori[30];
     long long jumlah;
+
 };
 
 Pengeluaran data[100];
@@ -90,7 +91,9 @@ void tambahData() {
         return;
     }
 
+    
     cout << "\n=== Tambah Pengeluaran ===\n";
+    
 
     // ===================== INPUT TANGGAL =====================
 
@@ -126,6 +129,7 @@ void tambahData() {
         }
 
         break;
+      
     }
 
     // ===================== INPUT KATEGORI =====================
@@ -216,7 +220,7 @@ void tambahData() {
 // ===================== TAMPIL DATA =====================
 
 void tampilData() {
-
+    
     cout << "\n=== Data Pengeluaran ===\n";
 
     if (n == 0) {
@@ -233,6 +237,7 @@ void tampilData() {
              << data[i].kategori << " | Rp"
              << data[i].jumlah << endl;
     }
+
 }
 
 // ===================== SORTING =====================
@@ -262,6 +267,7 @@ void sortingJumlah() {
     }
 
     cout << "Data berhasil diurutkan.\n";
+
 }
 
 // ===================== SEARCH =====================
@@ -323,6 +329,7 @@ void cariKategori() {
 
         cout << "Data tidak ditemukan.\n";
     }
+  
 }
 
 // ===================== SIMPAN FILE =====================
@@ -336,7 +343,7 @@ void simpanFile() {
         return;
     }
 
-    ofstream file("pengeluaran.txt");
+    ofstream file("pengeluarann.txt");
 
     if (!file.is_open()) {
 
@@ -371,7 +378,7 @@ void simpanFile() {
 
 void bacaFile() {
 
-    ifstream file("pengeluaran.txt");
+    ifstream file("pengeluarann.txt");
 
     if (!file.is_open()) {
 
@@ -428,6 +435,7 @@ void bacaFile() {
 
         cout << "Data berhasil dibaca.\n";
     }
+   
 }
 
 // ===================== RECURSIVE =====================
@@ -440,8 +448,8 @@ long long totalRecursive(Pengeluaran *ptr, int index) {
 
     return (ptr + index)->jumlah +
            totalRecursive(ptr, index + 1);
+           
 }
-
 // ===================== MAIN =====================
 
 int main() {
@@ -449,7 +457,8 @@ int main() {
     int pilihan;
 
     do {
-
+        system("pause");
+        system("cls");
         cout << "\n===== CATATAN PENGELUARAN =====\n";
         cout << "1. Tambah Data\n";
         cout << "2. Tampilkan Data\n";
@@ -469,7 +478,7 @@ int main() {
 
             continue;
         }
-
+        
         clearInput();
 
         switch (pilihan) {
